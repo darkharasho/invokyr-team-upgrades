@@ -15,11 +15,21 @@ namespace InvokyrTeamUpgrades
     /// </summary>
     internal static class TeamUpgrades
     {
-        private static readonly EPlayerCharacter[] Characters =
+        /// <summary>
+        /// Every playable character: Red (0) .. Lily (7), plus John, William, Sam, Amy and Anna (8..12) from the
+        /// 2026-12-03 update. Numbers, so this builds against older interop that lacks the new names.
+        /// </summary>
+        private const int CharacterCount = 13;
+
+        private static readonly EPlayerCharacter[] Characters = BuildCharacters();
+
+        private static EPlayerCharacter[] BuildCharacters()
         {
-            EPlayerCharacter.Red, EPlayerCharacter.Specs, EPlayerCharacter.Tank, EPlayerCharacter.Ziggy,
-            EPlayerCharacter.Carl, EPlayerCharacter.Bobby, EPlayerCharacter.Susan, EPlayerCharacter.Lily,
-        };
+            var all = new EPlayerCharacter[CharacterCount];
+            for (var i = 0; i < CharacterCount; i++)
+                all[i] = (EPlayerCharacter)i;
+            return all;
+        }
 
         /// <summary>Set while we add levels ourselves, so our own calls aren't shared again.</summary>
         private static bool _sharing;
